@@ -614,6 +614,29 @@ a.btnSecondary:focus-visible {
   position: relative;
 }
 
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .heroTitle {
+    align-self: flex-start;
+  }
+
+  .heroTitleFace {
+    display: block;
+    background-image: linear-gradient(90deg, #8ab8ff 0%, #53ddf8 51%, #73ecd4 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .heroTitleFace {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
 /* Stationary, diffused glow behind the hero; stays inside the box and fades to transparent */
 .hero::before {
   content: "";

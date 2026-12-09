@@ -64,6 +64,9 @@ module.exports = function(eleventyConfig) {
     eleventyConfig.addFilter('techIcon', (name) => techIcons[String(name).toLowerCase()
       .replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')] || '');
 
+    eleventyConfig.addFilter('visibleNavigation', (items, collections) =>
+        items.filter((item) => !item.collection || collections[item.collection]?.length));
+
     eleventyConfig.addFilter('year', () => new Date().getFullYear());
 
     eleventyConfig.addFilter('readableDate', (dateObj) => {

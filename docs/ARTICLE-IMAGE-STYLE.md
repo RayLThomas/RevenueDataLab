@@ -64,4 +64,4 @@ Before accepting a generated image:
 5. Reject and regenerate any candidate that includes a prohibited element, changes the visual identity, repeats a composition, or becomes unclear as a thumbnail.
 6. Save the approved 16:9 asset under the relevant `src/images/` content folder and add accurate `image` and `imageAlt` front matter.
 
-`src/images/articles/advanced-ai-assisted-hiring.png` is the canonical reference for materials, lighting, gradient atmosphere, and finish. It is a style reference only; its subject and composition must not be copied.
+`docs/design-references/advanced-ai-assisted-hiring.png` is the canonical reference for materials, lighting, gradient atmosphere, and finish. It is a style reference only; its subject and composition must not be copied.

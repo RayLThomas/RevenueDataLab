@@ -10,11 +10,11 @@ Source lives in `src/`; `public/` is generated output and is git-ignored.
 
 ## Adding content
 
-Copy a starter from `docs/templates/` into the matching folder in `src/`, fill in the front matter, and remove `draft: true` to publish. Drafts are never built. Empty sections build fine, and each page appears in the section index, sitemap and (for articles) the RSS feed automatically.
+Copy a starter from `docs/templates/` into the matching folder in `src/`, fill in the front matter, and remove `draft: true` to publish. Drafts are never built. Navigation and homepage sections appear when they have published content. Published entries appear in the section index, sitemap and (for articles) the RSS feed automatically.
 
 | Content | Folder | Starter | Notes |
 | --- | --- | --- | --- |
-| Project | `src/projects/` | `docs/templates/project.md` | `featured: true` shows it on the homepage (max 3) |
+| Project | `src/projects/` | `docs/templates/project.md` | `featured: true` prioritizes it on the homepage. When no project is marked featured, the homepage shows the three newest published projects. |
 | Article | `src/articles/` | `docs/templates/article.md` | Optional `categories`, `tags`, `author`, `readingTime`; related articles share a category; images follow `docs/ARTICLE-IMAGE-STYLE.md` |
 | Conversation | `src/conversations/` | `docs/templates/conversation.md` | `youtubeId` embeds the video via youtube-nocookie; related conversations share a topic |
 

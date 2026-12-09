@@ -11,8 +11,8 @@ tags:
   - Power Query
   - Data Reconciliation
   - AI
-image: /images/articles/matching-customer-records-hubspot-financial-system.png
-imageAlt: "Two translucent record streams align through a glass review lens and emerge as preserved grouped accounts"
+image: /images/articles/matching-customer-records-hubspot-financial-system.webp
+imageAlt: "Translucent blue and violet fibers align diagonally, with pale tips interleaving against a dark background."
 ---
 
 I recently worked on a project that required matching customer records between HubSpot and a financial system. On paper, the task was straightforward. Export the customer records from both systems, identify which ones belonged together, and prepare the data for import.
