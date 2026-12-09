@@ -13,6 +13,14 @@ tags:
   - AI
 image: /images/articles/matching-customer-records-hubspot-financial-system.webp
 imageAlt: "Translucent blue and violet fibers align diagonally, with pale tips interleaving against a dark background."
+sectionLabels:
+  the-systems-didn-t-define-customers-the-same-way: "Customer definitions"
+  we-also-had-to-leave-some-existing-crm-problems-alone: "CRM exceptions"
+  building-the-matching-logic-in-excel: "Excel matching"
+  matching-on-company-names-and-addresses: "Names and addresses"
+  power-query-helped-with-records-that-still-didn-t-match: "Power Query"
+  using-chatgpt-to-develop-and-troubleshoot-the-formulas: "Formula debugging"
+  getting-the-reconciled-records-into-hubspot: "HubSpot import"
 ---
 
 I recently worked on a project that required matching customer records between HubSpot and a financial system. On paper, the task was straightforward. Export the customer records from both systems, identify which ones belonged together, and prepare the data for import.
@@ -42,6 +50,28 @@ We could have added another property to the company object to hold a financial c
 Instead, we used a HubSpot custom object to represent those accounts individually.
 
 Each financial customer record could then be associated with its corresponding HubSpot company. This allowed us to maintain the individual financial accounts without creating duplicate CRM companies simply to accommodate billing relationships.
+
+<figure class="articleDiagram" aria-labelledby="diagram-crm-accounts">
+  <div class="articleDiagramTitle" id="diagram-crm-accounts">One CRM company can link to multiple billing accounts</div>
+  <div class="articleDiagramStep articleDiagramParent">
+    <span class="articleDiagramKey">HubSpot company</span>
+    <strong>Northline Supply</strong>
+    <span>Company Record ID 421</span>
+  </div>
+  <ul class="articleDiagramBranches" role="list" aria-label="Associated financial accounts">
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">Financial account record</span>
+      <strong>Northline Supply East</strong>
+      <span>Financial ID 10028</span>
+    </li>
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">Financial account record</span>
+      <strong>Northline Supply West</strong>
+      <span>Financial ID 10417</span>
+    </li>
+  </ul>
+  <figcaption>Fictional example. Each linked account is a HubSpot custom object record that keeps its own financial ID.</figcaption>
+</figure>
 
 It also meant the ordering platform could retrieve the appropriate financial account information through HubSpot while preserving the identifiers that the existing financial processes depended on.
 
@@ -122,6 +152,30 @@ I didn't automatically accept the fuzzy matches.
 A similar company name is useful evidence, especially when the addresses agree, but it doesn't prove that two records represent the same customer.
 
 I used Power Query to find candidates that the formulas had missed. The actual decision about whether those records belonged together still depended on the supporting information.
+
+<figure class="articleDiagram" aria-labelledby="diagram-crm-fuzzy">
+  <div class="articleDiagramTitle" id="diagram-crm-fuzzy">A fuzzy name match gives you candidates to review</div>
+  <div class="articleDiagramStep articleDiagramParent">
+    <span class="articleDiagramKey">Unmatched financial record</span>
+    <strong>Northline Supply, LLC</strong>
+    <span>18 Harbor Rd.</span>
+  </div>
+  <ul class="articleDiagramBranches articleDiagramCandidates" role="list" aria-label="Potential HubSpot matches">
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">HubSpot record 421</span>
+      <strong>Northline Supply</strong>
+      <span>18 Harbor Road</span>
+      <span class="articleDiagramVerdict">Address agrees</span>
+    </li>
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">HubSpot record 677</span>
+      <strong>Northline Supply Co.</strong>
+      <span>26 Harbor Road</span>
+      <span class="articleDiagramVerdict">Address differs</span>
+    </li>
+  </ul>
+  <figcaption>Fictional example. Both names are plausible matches, but the address gives record 421 stronger evidence for human review.</figcaption>
+</figure>
 
 ## Using ChatGPT to develop and troubleshoot the formulas
 

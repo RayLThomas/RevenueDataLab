@@ -3,5 +3,6 @@
   { "label": "Projects", "url": "/projects/", "collection": "projects" },
   { "label": "Articles", "url": "/articles/", "collection": "articles" },
   { "label": "Conversations", "url": "/conversations/", "collection": "conversations" },
-  { "label": "About", "url": "/about/" }
+  { "label": "About", "url": "/about/" },
+  { "label": "Contact", "url": "/contact/" }
 ]

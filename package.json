@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "eleventy --serve",
+    "preview:forms": "python scripts/preview-forms.py",
     "build": "eleventy"
   },
   "repository": {
@@ -19,7 +20,8 @@
   },
   "homepage": "https://github.com/RayLThomas/RevenueDataLab#readme",
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.6"
+    "@11ty/eleventy": "^3.1.6",
+    "htmlparser2": "^7.2.0"
   },
   "dependencies": {
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2"

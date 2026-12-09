@@ -15,6 +15,12 @@ tags:
 slug: ai-assisted-onboarding-company-specific-knowledge
 image: /images/articles/ai-assisted-onboarding-company-specific-knowledge.webp
 imageAlt: "Amber crystals scattered along a scalloped edge of dark rock."
+sectionLabels:
+  1-tailor-the-onboarding-process: "Tailor onboarding"
+  2-glean-company-specific-lessons-learned: "Capture lessons learned"
+  3-establish-role-expectations: "Set role expectations"
+  4-equip-employees-with-reusable-ai-skills: "Build reusable AI skills"
+  maintain-and-improve-these-assets: "Maintain the playbook"
 ---
 
 This article builds upon my previous article, [Advanced AI-Assisted Hiring for Your Company](https://revenuedatalab.com/articles/advanced-ai-assisted-hiring/), in which we explored how to leverage AI and existing company data to identify the right person to hire.
@@ -40,6 +46,28 @@ You should have at least two pieces:
 2. Team-specific onboarding.
 
 The third piece we'll add is role- and title-specific onboarding.
+
+<figure class="articleDiagram" aria-labelledby="diagram-onboarding-layers">
+  <div class="articleDiagramTitle" id="diagram-onboarding-layers">Three layers of an onboarding plan</div>
+  <ol class="articleDiagramLayers" role="list">
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">Company-wide</span>
+      <strong>How the business works</strong>
+      <span>Company policies, shared systems, and core training.</span>
+    </li>
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">Team-specific</span>
+      <strong>How the team works</strong>
+      <span>Team workflows, handoffs, and key people.</span>
+    </li>
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">Role-specific</span>
+      <strong>What the hire will own</strong>
+      <span>Actual responsibilities, examples of deliverables, and training for the role.</span>
+    </li>
+  </ol>
+  <figcaption>Each layer narrows the scope. The third turns shared onboarding into a plan for the work this person will do.</figcaption>
+</figure>
 
 Create each of these by prompting AI to review things like:
 
@@ -105,6 +133,28 @@ I'd want to know things like:
 - What mistakes led to significant rework.
 
 We'll use this both to help with onboarding and as a reusable skill to check their work in the future.
+
+<figure class="articleDiagram" aria-labelledby="diagram-onboarding-lessons">
+  <div class="articleDiagramTitle" id="diagram-onboarding-lessons">How a past mistake becomes a check a new hire can use</div>
+  <ol class="articleDiagramFlow" role="list">
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">Find the evidence</span>
+      <strong>A support ticket</strong>
+      <span>A billing change stalled because Finance found out late.</span>
+    </li>
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">Validate the lesson</span>
+      <strong>Confirm with Finance</strong>
+      <span>Check which billing changes need review and who owns that step.</span>
+    </li>
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">Make it reusable</span>
+      <strong>Add a check to the skill</strong>
+      <span>Before a qualifying change goes live, confirm Finance reviewed it.</span>
+    </li>
+  </ol>
+  <figcaption>Illustrative example. Keep the source with the lesson so the team can recheck it when the process changes.</figcaption>
+</figure>
 
 ### Boilerplate prompt: extract company-specific lessons learned
 

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% if noindex %}<meta name="robots" content="noindex">{% endif %}
     {%- set pageTitle = (title + " | " + site.name) if title else site.name %}
     {%- set pageDescription = description or site.description %}
     {%- set pageImage = thumbnail or image or site.ogImage %}
@@ -30,7 +31,7 @@
       href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/style.css?v=hero-outline-2" />
+    <link rel="stylesheet" href="/css/style.css?v=site-forms-3" />
     {%- if prism %}
     <link rel="stylesheet" href="/css/prism.css" />
     {%- endif %}
@@ -42,9 +43,14 @@
     <a class="visually-hidden-focusable skipLink" href="#main">Skip to content</a>
     {% include "header.njk" %}
     {{ content | safe }}
+    {% if showNewsletter %}
+      {% import "newsletter.njk" as newsletter %}
+      {{ newsletter.signup("newsletter", formPreview, false, "signupAtEnd") }}
+    {% endif %}
     {% include "footer.njk" %}
 
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/grid-pulses.js" defer></script>
+    {% if formPreview %}<script src="/js/form-preview.js" defer></script>{% endif %}
   </body>
 </html>

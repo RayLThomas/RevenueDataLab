@@ -1,13 +1,17 @@
 const fs = require("fs");
 const path = require("path");
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
+const newsletterPrompts = require("./scripts/newsletter-prompts");
 
 const isPublished = (item) => !item.data.draft;
 const byDateDesc = (a, b) => b.date - a.date;
 
 module.exports = function(eleventyConfig) {
 
+    eleventyConfig.addGlobalData("formPreview", process.env.RDL_FORM_PREVIEW === "1");
+
     eleventyConfig.addPlugin(syntaxHighlight);
+    eleventyConfig.addFilter("newsletterPrompts", newsletterPrompts);
 
     // Drafts are never built
     eleventyConfig.addPreprocessor('drafts', '*', (data) => {

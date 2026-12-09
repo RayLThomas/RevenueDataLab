@@ -1,0 +1,23 @@
+{% macro signup(id, formPreview, register = false, placement = "") %}
+<section id="{{ id }}" class="signupPanel{% if placement %} {{ placement }}{% endif %}" data-newsletter aria-labelledby="{{ id }}-title">
+  <div class="signupCopy">
+    <h2 id="{{ id }}-title">Revenue Data Lab newsletter</h2>
+    <p>Get new articles and projects on AI, data, and revenue systems by email.</p>
+  </div>
+  <form class="siteForm" name="newsletter" method="post" aria-describedby="{{ id }}-status"
+    {% if formPreview %}action="/api/preview/newsletter" data-preview-form{% else %}action="/thanks/"{% if register %} data-netlify="true" netlify-honeypot="bot-field"{% endif %}{% endif %}>
+    {% if not formPreview %}
+      <input type="hidden" name="form-name" value="newsletter">
+      <p hidden><label>Leave this field blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    {% endif %}
+    <fieldset class="signupFields">
+      <div class="siteField">
+        <label for="{{ id }}-email">Email address</label>
+        <input id="{{ id }}-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      </div>
+      <button class="btnPrimary" type="submit">Subscribe</button>
+    </fieldset>
+    <p id="{{ id }}-status" class="formStatus" role="status">{% if formPreview %}Local test mode. Signups are neither saved nor sent.{% endif %}</p>
+  </form>
+</section>
+{% endmacro %}

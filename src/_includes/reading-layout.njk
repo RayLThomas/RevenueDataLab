@@ -1,0 +1,29 @@
+<main id="main" class="container">
+  <article class="entryContent readingLayout py-4" data-reading-layout{% if sectionLabels %} data-reading-labels="{{ sectionLabels | dump | escape }}"{% endif %}>
+    <header class="readingIntro py-5">
+      {{ readingIntro | safe }}
+    </header>
+    <div class="readingFrame">
+      <nav class="readingRail" aria-label="On this page" hidden>
+        <details class="readingContents" open>
+          <summary>
+            <span>On this page</span>
+            <span class="readingCurrent" data-reading-current aria-hidden="true"></span>
+          </summary>
+          <ol class="readingRailList" data-reading-links></ol>
+        </details>
+      </nav>
+      <div class="readingBody" data-reading-body>
+        {% if showNewsletter %}
+          {% import "newsletter.njk" as newsletter %}
+          {% set firstSignup = newsletter.signup("newsletter-inline-1", formPreview, false, "signupInline") %}
+          {% set secondSignup = newsletter.signup("newsletter-inline-2", formPreview, false, "signupInline") %}
+          {{ readingBody | newsletterPrompts(firstSignup, secondSignup) | safe }}
+        {% else %}
+          {{ readingBody | safe }}
+        {% endif %}
+      </div>
+    </div>
+  </article>
+</main>
+<script type="module" src="/js/reading-layout.js?v=7"></script>

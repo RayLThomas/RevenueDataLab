@@ -1,4 +1,5 @@
 module.exports = {
   layout: "article.njk",
-  prism: true
+  prism: true,
+  showNewsletter: true
 };

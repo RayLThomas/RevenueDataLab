@@ -12,6 +12,11 @@ tags:
   - Interviewing
 image: /images/articles/advanced-ai-assisted-hiring.webp
 imageAlt: "Tall teal rods give way to neat clusters of short rods on a dark textured surface."
+sectionLabels:
+  identifying-what-we-actually-need: "Define the role"
+  integrating-this-with-your-ats: "ATS integration"
+  ai-assisted-interview-preparation: "Interview prep"
+  improving-the-process-with-each-hire: "Improve each hire"
 ---
 
 All too often, a company needs a position filled and makes a bad decision on what role, duties, and skills to hire for. Much of this can be avoided and accomplished by one person leveraging AI instead of relying entirely on the usual process: talk to the future manager, talk to the team, ask what they need, and pull the most recent and relevant JD from the HR rep, etc.
@@ -52,6 +57,23 @@ How much weight should we actually be giving those five years of CRM administrat
 
 We can use the findings from our initial research to establish and weight these competencies and have AI assist in reviewing resumes against them.
 
+<figure class="articleDiagram" aria-labelledby="diagram-hiring-criteria">
+  <div class="articleDiagramTitle" id="diagram-hiring-criteria">From a résumé filter to a role-specific scorecard</div>
+  <ol class="articleDiagramFlow articleDiagramFlowTwo" role="list">
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">Original requirement</span>
+      <strong>Five years of CRM administration</strong>
+      <span>The filter measures time in one type of role.</span>
+    </li>
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">Updated criteria</span>
+      <strong>Evidence of the work the role needs</strong>
+      <span>Look for requirements gathering, solution design, and implementation across teams. Weight CRM administration according to how much the job uses it.</span>
+    </li>
+  </ol>
+  <figcaption>Someone with two years of CRM experience and three years in business analysis may have stronger evidence for this role.</figcaption>
+</figure>
+
 ## AI-Assisted Interview Preparation
 
 But don't stop here. You can actually make a skill that does interview prep for you, which will prepare the interviewer for the specific interviewee to uncover and push on self-reported competencies.
@@ -65,6 +87,28 @@ We can also identify which competencies we have little or no evidence of from th
 If you're going to move that candidate on, you can use the transcripts to prepare the next interviewer as well. Have AI identify which competencies were sufficiently addressed, which need further validation, and which weren't discussed at all.
 
 This should be particularly useful for companies that have three or four rounds of interviews involving people from different departments. Each interviewer can go into the interview knowing what has already been established and where their time and expertise would be most beneficial.
+
+<figure class="articleDiagram" aria-labelledby="diagram-hiring-handoff">
+  <div class="articleDiagramTitle" id="diagram-hiring-handoff">What the next interviewer needs to know</div>
+  <ol class="articleDiagramFlow" role="list">
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">Before the interview</span>
+      <strong>Pick a claim to test</strong>
+      <span>The résumé says the candidate has automated business workflows.</span>
+    </li>
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">During the interview</span>
+      <strong>Ask about a real scenario</strong>
+      <span>Have the candidate walk through how they would automate a workflow with manual exceptions.</span>
+    </li>
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">After the interview</span>
+      <strong>Pass along the evidence</strong>
+      <span>Record what the answer supports and ask the next interviewer to probe how the candidate would handle exceptions.</span>
+    </li>
+  </ol>
+  <figcaption>Interviewers can probe different gaps while evaluating each candidate against the same criteria.</figcaption>
+</figure>
 
 Rinse and repeat as candidates move through this process or are eliminated.
 

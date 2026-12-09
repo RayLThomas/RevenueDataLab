@@ -1,4 +1,5 @@
 module.exports = {
   layout: "project.njk",
-  prism: true
+  prism: true,
+  showNewsletter: true
 };

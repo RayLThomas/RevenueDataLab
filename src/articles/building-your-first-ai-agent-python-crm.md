@@ -10,6 +10,15 @@ tags:
 slug: building-your-first-ai-agent-python-crm
 image: /images/articles/building-your-first-ai-agent-python-crm.webp
 imageAlt: "Three curved violet-blue layers are visible through an opening in a dark ridged surface."
+sectionLabels:
+  what-we-re-building: "Agent overview"
+  prerequisites: "Prerequisites"
+  create-fictional-crm-data: "Sample CRM data"
+  write-the-tools: "Agent tools"
+  connect-the-openai-model: "Connect OpenAI"
+  run-it: "Run the agent"
+  make-it-easy-to-launch: "Launch shortcut"
+  what-this-agent-can-and-cannot-do: "Capabilities and limits"
 ---
 
 I wanted to understand what makes an AI agent different from a normal prompt. Reading about agents helped, but building one made the distinction clearer. This project uses a small CSV of fictional CRM deals, two Python functions, and an OpenAI model. It isn't intended to replace HubSpot reporting or handle real customer data.
@@ -61,7 +70,7 @@ deal_id,deal_name,amount,stage,owner,close_date
 110,Lead Scoring Setup,5500,open,Michael,2026-12-20
 ```
 
-Ten records are enough to verify the logic without adding database setup or API permissions. In this sample, there are six open deals above $5,000.
+Ten records are enough to verify the logic without adding database setup or API permissions. In this sample, there are five open deals above $5,000.
 
 ## Write the tools
 
@@ -234,6 +243,27 @@ The tool definitions tell the model what functions exist and what arguments each
 
 That loop is the core of our small agent harness.
 
+<figure class="articleDiagram" aria-labelledby="diagram-agent-loop">
+  <div class="articleDiagramTitle" id="diagram-agent-loop">One round of the agent’s tool loop</div>
+  <ol class="articleDiagramFlow articleDiagramFlowTwo" role="list">
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">OpenAI model</span>
+      <strong>Requests a tool</strong>
+      <span>For a question about open deals, it can request <code>get_deals</code> with the stage and minimum amount.</span>
+    </li>
+    <li class="articleDiagramStep">
+      <span class="articleDiagramKey">Python harness</span>
+      <strong>Runs the matching function</strong>
+      <span>It looks up the name in the approved function list, reads the CSV through that function, and sends the output back.</span>
+    </li>
+  </ol>
+  <div class="articleDiagramReturn">
+    <span aria-hidden="true">↶</span>
+    <span><strong>Back to the model.</strong> With the tool output, it can answer or request another tool.</span>
+  </div>
+  <figcaption>The Python loop stops on a final answer or when it reaches its round limit.</figcaption>
+</figure>
+
 ## Run it
 
 From the project directory, with the virtual environment active:
@@ -249,6 +279,32 @@ Try:
 Watch the terminal output. You should see tool names, arguments, and returned records before the final answer. The model may use one or both functions, and the exact sequence can vary.
 
 With this dataset, Sarah has the largest open pipeline: $28,000 across three deals, including one below the $5,000 filter. If you ask specifically for open deals *above $5,000*, Sarah's matching total is $23,500. This distinction is worth checking when validating an agent's answer.
+
+<figure class="articleDiagram" aria-labelledby="diagram-agent-deal-filter">
+  <div class="articleDiagramTitle" id="diagram-agent-deal-filter">How the $5,000 filter changes Sarah’s total</div>
+  <div class="articleDiagramBarRow">
+    <div><strong>All open deals</strong><span>$28,000</span></div>
+    <div class="articleDiagramBar" aria-hidden="true">
+      <span style="--amount: 8500"></span>
+      <span style="--amount: 15000"></span>
+      <span style="--amount: 4500"></span>
+    </div>
+  </div>
+  <div class="articleDiagramBarRow">
+    <div><strong>Open deals above $5,000</strong><span>$23,500</span></div>
+    <div class="articleDiagramBar" aria-hidden="true">
+      <span style="--amount: 8500"></span>
+      <span style="--amount: 15000"></span>
+      <span class="articleDiagramExcluded" style="--amount: 4500"></span>
+    </div>
+  </div>
+  <ul class="articleDiagramLegend" role="list">
+    <li>Website Redesign <strong>$8,500</strong></li>
+    <li>RevOps Consulting <strong>$15,000</strong></li>
+    <li>Marketing Automation <strong>$4,500</strong></li>
+  </ul>
+  <figcaption>The filter drops Marketing Automation. Sarah leads across all open deals and ties Michael at $23,500 when the filter is applied.</figcaption>
+</figure>
 
 ## Make it easy to launch
 

@@ -16,7 +16,6 @@ layout: 'base.njk'
       {%- if collections.articles.length %}
       <a class="btnPrimary" href="/articles/">Read Articles</a>
       {%- endif %}
-      <a class="btnSecondary" href="/about/">Learn More</a>
     </div>
   </div>
 
@@ -62,4 +61,6 @@ layout: 'base.njk'
     <p class="fs-4">If you've ever felt behind and wondered how professionals are using AI inside of their businesses, then you're exactly who this website was designed for. In my day-to-day work, I implement AI and business solutions (primarily within a RevOps capacity) to maximize output and operational efficiency.</p>
     <p class="sectionLink"><a href="/about/">Read more about Revenue Data Lab &rarr;</a></p>
   </section>
+  {% import "newsletter.njk" as newsletter %}
+  {{ newsletter.signup("newsletter", formPreview, true, "mt-5 mb-4") }}
 </main>
