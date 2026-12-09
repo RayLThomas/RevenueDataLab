@@ -14,6 +14,12 @@ The following files live in `$env:USERPROFILE\Downloads` on Windows. Read the ap
 
 On another machine, check for the guides in the user's Downloads folder. Use the supplied draft and repository guidance for whatever the available material supports. Mention a missing guide if it affects the result.
 
+## Editorial standards
+
+- Open with a problem, decision, or result the reader can recognize. Use first-person experience where it explains a choice or observation. Present the build as a worked example readers can adapt, and spend the opening on what they can learn.
+- Give technical case studies enough depth to explain the actual build. Verify features against the implementation and cover how the main pieces fit together, how data and evidence are organized, where state is saved, and why the important choices were made. Group features by what readers can do and show a concrete example that connects the interface to the underlying system.
+- Use screenshots and diagrams to explain decisions or configuration. Remove private account paths, identifiers, and records from public assets. Use clearly labeled fictional examples when the real data is private.
+
 ## Site conventions
 
 - Read `README.md` for commands, content organization, and form behavior. Read `HANDOFF.md` when present and relevant to the work.

@@ -28,6 +28,10 @@ Use an inline HTML figure with the articleDiagram class for explanatory diagrams
 
 For captioned data tables, place an HTML table with the articleTable class inside an articleTableScroll wrapper. Give column headers a scope, name the wrapper from the caption, and apply articleTableNumber to cells that should align numerically.
 
+## Custom 404 page
+
+`src/404.njk` builds to `public/404.html`. Netlify serves that file for unmatched static routes. The local form preview also serves it with HTTP 404. Test by opening a missing path on port 8081. [Netlify custom 404 handling](https://docs.netlify.com/manage/routing/redirects/redirect-options/#custom-404-page-handling)
+
 ## Contact and newsletter
 
 Run `npm run preview:forms` (Python 3 is needed for this optional preview) and open [http://127.0.0.1:8081/](http://127.0.0.1:8081/). Stop it with `Ctrl+C`. The preview accepts and validates test submissions on loopback, without sending or retaining them. It builds into `.form-preview/`; the normal static build still goes to `public/`. If the preview port is occupied, pass `-- --port 8082`.

@@ -1,16 +1,18 @@
 ---
-title: Thanks
-description: Thank you for getting in touch with Revenue Data Lab.
+title: Submission received
+description: We received your submission.
 layout: 'base.njk'
 noindex: true
+standalonePage: true
 ---
 
-<main id="main" class="container">
-  <div class="contactPage py-5">
-    <header class="readingIntro">
-      <h1>Thanks</h1>
-    </header>
-    <p class="fs-5">Your submission was received.</p>
-    <p><a href="/">Back to Revenue Data Lab</a></p>
+<main id="main" class="confirmationPage" aria-labelledby="confirmation-title">
+  <div class="confirmationPanel">
+    <span class="confirmationMark" aria-hidden="true"></span>
+    <h1 id="confirmation-title">We received your submission.</h1>
+    <p class="confirmationCountdown" data-home-countdown hidden>
+      Returning to the homepage in <span>5 seconds</span>.
+    </p>
   </div>
 </main>
+<script src="/js/thanks-countdown.js?v=1" defer></script>

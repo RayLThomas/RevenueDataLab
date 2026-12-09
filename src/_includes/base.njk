@@ -31,7 +31,7 @@
       href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/style.css?v=site-forms-3" />
+    <link rel="stylesheet" href="/css/style.css?v=error-page-1" />
     {%- if prism %}
     <link rel="stylesheet" href="/css/prism.css" />
     {%- endif %}
@@ -40,9 +40,12 @@
   </head>
 
   <body>
-    <a class="visually-hidden-focusable skipLink" href="#main">Skip to content</a>
-    {% include "header.njk" %}
+    {% if not standalonePage %}
+      <a class="visually-hidden-focusable skipLink" href="#main">Skip to content</a>
+      {% include "header.njk" %}
+    {% endif %}
     {{ content | safe }}
+    {% if not standalonePage %}
     {% if showNewsletter %}
       {% import "newsletter.njk" as newsletter %}
       {{ newsletter.signup("newsletter", formPreview, false, "signupAtEnd") }}
@@ -52,5 +55,6 @@
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/grid-pulses.js" defer></script>
     {% if formPreview %}<script src="/js/form-preview.js" defer></script>{% endif %}
+    {% endif %}
   </body>
 </html>

@@ -16,6 +16,24 @@ FORMS = {"/api/preview/contact": "contact", "/api/preview/newsletter": "newslett
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
+    def send_error(self, code, message=None, explain=None):
+        if code == 404 and self.command in {"GET", "HEAD"}:
+            try:
+                body = (Path(self.directory) / "404.html").read_bytes()
+            except OSError:
+                return super().send_error(code, message, explain)
+
+            self.send_response(404)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(body)
+            return
+
+        return super().send_error(code, message, explain)
+
     def do_POST(self):
         form = FORMS.get(self.path)
         if not form:
