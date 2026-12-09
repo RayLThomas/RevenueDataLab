@@ -5,6 +5,7 @@
         <a href="/" class="brand brandSmall" aria-label="{{ site.name }} home"><img src="/images/logo-icon.svg" width="28" height="28" alt="" /><span class="brandText" aria-hidden="true"><span class="brandTop">Revenue</span><span class="brandBottom">Data Lab</span></span></a><br />
         <strong><span>&#169;</span> {{ "now" | year }}</strong> {{ site.name }}
       </p>
+      {%- if site.linkedin or site.github or collections.articles.length %}
       <p class="footerlinks ps-5">
         <strong>Follow</strong><br />
         {%- if site.linkedin %}
@@ -13,8 +14,11 @@
         {%- if site.github %}
         <a href="{{ site.github }}" target="_blank" rel="noopener">{% icon "github" %} GitHub<span class="visually-hidden"> (opens in a new tab)</span></a><br />
         {%- endif %}
+        {%- if collections.articles.length %}
         <a href="/feed.xml">{% icon "rss" %} Articles RSS</a>
+        {%- endif %}
       </p>
+      {%- endif %}
     </div>
   </div>
 </footer>

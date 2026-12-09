@@ -10,8 +10,8 @@ tags:
   - AI
   - Applicant Tracking Systems
   - Interviewing
-image: /images/articles/advanced-ai-assisted-hiring.png
-imageAlt: "A glass AI hiring dashboard linking video and audio interviews to a candidate profile, competency radar, and performance analytics"
+image: /images/articles/advanced-ai-assisted-hiring.webp
+imageAlt: "Tall teal rods give way to neat clusters of short rods on a dark textured surface."
 ---
 
 All too often, a company needs a position filled and makes a bad decision on what role, duties, and skills to hire for. Much of this can be avoided and accomplished by one person leveraging AI instead of relying entirely on the usual process: talk to the future manager, talk to the team, ask what they need, and pull the most recent and relevant JD from the HR rep, etc.

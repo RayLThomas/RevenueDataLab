@@ -4,21 +4,28 @@ layout: 'base.njk'
 
 <main id="main" class="container">
   <div class="hero fadeIn d-flex flex-column py-5">
-    <h1>Revenue Data Lab</h1>
+    {%- set heroTitle = "Where AI and Revenue Systems Meet" %}
+    <h1 class="heroTitle"><span class="heroTitleFace">{{ heroTitle }}</span></h1>
     <div class="heroContent">
-      <p class="fs-3">Exploring the systems behind revenue, data, and automation. Practical projects, technical insights, and conversations with the people building better ways to work.</p>
+      <p class="fs-3">Keep up with what’s emerging in AI, data, and automation.</p>
     </div>
     <div class="heroActions">
+      {%- if collections.projects.length %}
       <a class="btnSecondary" href="/projects/">View Projects &rarr;</a>
-      <a class="btnSecondary" href="/articles/">Read Articles</a>
+      {%- endif %}
+      {%- if collections.articles.length %}
+      <a class="btnPrimary" href="/articles/">Read Articles</a>
+      {%- endif %}
+      <a class="btnSecondary" href="/about/">Learn More</a>
     </div>
   </div>
 
-  {%- if collections.featuredProjects.length %}
+  {%- set homeProjects = collections.featuredProjects if collections.featuredProjects.length else collections.projects %}
+  {%- if homeProjects.length %}
   <section class="py-5" aria-labelledby="featured-projects">
     <h2 id="featured-projects" class="accentHeading">Featured Projects</h2>
     <div class="row row-cols-1 row-cols-md-3 py-3 g-4">
-      {%- for project in collections.featuredProjects | limit(3) %}
+      {%- for project in homeProjects | limit(3) %}
       {% include "project-card.njk" %}
       {%- endfor %}
     </div>
@@ -52,7 +59,7 @@ layout: 'base.njk'
 
   <section class="py-5" aria-labelledby="about-lab">
     <h2 id="about-lab">About Revenue Data Lab</h2>
-    <p class="fs-4">Revenue Data Lab is a place to document what I'm building, share what I'm learning, and explore how technology can solve real business problems. The focus is on practical applications of data, automation, AI, and revenue systems.</p>
+    <p class="fs-4">If you've ever felt behind and wondered how professionals are using AI inside of their businesses, then you're exactly who this website was designed for. In my day-to-day work, I implement AI and business solutions (primarily within a RevOps capacity) to maximize output and operational efficiency.</p>
     <p class="sectionLink"><a href="/about/">Read more about Revenue Data Lab &rarr;</a></p>
   </section>
 </main>
