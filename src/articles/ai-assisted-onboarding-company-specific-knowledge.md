@@ -13,8 +13,8 @@ tags:
   - Knowledge Management
   - Prompting
 slug: ai-assisted-onboarding-company-specific-knowledge
-image: /images/articles/ai-assisted-onboarding-company-specific-knowledge.png
-imageAlt: "A futuristic glassmorphism onboarding dashboard with AI-powered role setup, company knowledge, lessons learned, and standards."
+image: /images/articles/ai-assisted-onboarding-company-specific-knowledge.webp
+imageAlt: "Amber crystals scattered along a scalloped edge of dark rock."
 ---
 
 This article builds upon my previous article, [Advanced AI-Assisted Hiring for Your Company](https://revenuedatalab.com/articles/advanced-ai-assisted-hiring/), in which we explored how to leverage AI and existing company data to identify the right person to hire.
